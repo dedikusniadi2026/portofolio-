@@ -9,16 +9,16 @@ const PROFILE_IMAGE = `${SITE_URL}/images/dedi-cutout-2026.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Dedi Kusniadi | Senior Frontend Engineer — Angular, React, Next.js",
-  description: "Senior Frontend Engineer, Ex-Axiata Digital Labs. Angular, React and Next.js. I fix slow maps, heavy data grids and confusing enterprise portals — 30s → 1s map lag, 5fps → 60fps on a 50k-row grid, LCP 8.1s → 2.4s. Bandung, remote / hybrid, available immediately.",
+  title: "Dedi Kusniadi | Senior Frontend Engineer — React, Next.js, Angular",
+  description: "Senior Frontend Engineer, Ex-Axiata Digital Labs. React, Next.js and NestJS. I fix slow maps, heavy data grids and confusing enterprise portals — 30s → <1s map lag, 5fps → 60fps on a 50k-row grid, LCP 8.1s → 2.4s. Bandung, remote / hybrid, available immediately.",
   keywords: ["Dedi Kusniadi", "Senior Frontend Engineer", "React", "Next.js", "Angular", "TypeScript", "RxJS", "NgRx", "Web Performance", "Enterprise Frontend", "Remote"],
   authors: [{ name: "Dedi Kusniadi", url: SITE_URL }],
   creator: "Dedi Kusniadi",
   alternates: { canonical: "/" },
   icons: { icon: "/favicon-v2.ico" },
   openGraph: {
-    title: "Dedi Kusniadi | Senior Frontend Engineer — Angular, React, Next.js",
-    description: "Ex-Axiata Digital Labs. Logistics map lag 30s → 1s for 2,000 dispatchers, 5fps → 60fps on a 50k-row grid, WhatsApp BSP dashboards for 10M+ users. Available immediately — remote / hybrid.",
+    title: "Dedi Kusniadi | Senior Frontend Engineer — React, Next.js, Angular",
+    description: "Ex-Axiata Digital Labs. Logistics map lag 30s → <1s for 2,000 dispatchers, 5fps → 60fps on a 50k-row grid, WhatsApp BSP dashboards for 10M+ users. Available immediately — remote / hybrid.",
     url: SITE_URL,
     siteName: "Dedi Kusniadi Portfolio",
     images: [{
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Dedi Kusniadi | Senior Frontend Engineer",
-    description: "Senior Frontend Engineer — Angular, React, Next.js, TypeScript. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles.",
+    description: "Senior Frontend Engineer — React, Next.js, TypeScript, Angular. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles.",
     images: [PROFILE_IMAGE],
   },
   robots: { index: true, follow: true },
@@ -55,7 +55,7 @@ const jsonLd = {
       url: SITE_URL,
       image: PROFILE_IMAGE,
       jobTitle: "Senior Frontend Engineer",
-      description: "Senior Frontend Engineer — Angular, React and Next.js. Ex-Axiata Digital Labs, based in Bandung. Available immediately for full-time or contract roles, remote / hybrid.",
+      description: "Senior Frontend Engineer — React, Next.js and NestJS. Ex-Axiata Digital Labs, based in Bandung. Available immediately for full-time or contract roles, remote / hybrid.",
       address: { "@type": "PostalAddress", addressCountry: "ID" },
       worksFor: { "@type": "Organization", name: "Open to Work — Remote / Hybrid" },
       sameAs: [
@@ -86,7 +86,7 @@ const jsonLd = {
             name: "Logistics Tracking System — national real-time map",
             url: `${SITE_URL}/#case-01`,
             creator: { "@id": `${SITE_URL}/#person` },
-            about: "Problem: the dispatch map lagged 30s on low-end Android warehouse tablets for 2,000 dispatchers at peak, 1.2M parcels/year. Action: WebSocket delta updates, Web Worker rendering, per-domain Zustand state and Leaflet code splitting. Result: 30s → 1s and LCP 8.1s → 2.4s.",
+            about: "Problem: the dispatch map lagged 30s on low-end Android warehouse tablets for 2,000 dispatchers at peak, 1.2M parcels/year. Action: WebSocket delta updates, Web Worker rendering, per-domain Zustand state and Leaflet code splitting. Result: 30s → <1s and LCP 8.1s → 2.4s.",
             keywords: ["Next.js", "TypeScript", "Zustand", "Leaflet", "WebSocket", "Web Worker"],
           },
         },

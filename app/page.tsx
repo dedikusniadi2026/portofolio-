@@ -47,24 +47,21 @@ const caseStudiesRaw: CaseStudy[] = [
     topLabel: "Personal R&D • 2026 — Present",
     image: "/sentinelpay-light.png",
     role: "Full-Stack R&D — personal project",
-    summary: "Problem — in the enterprise projects I worked on, the ledger was often the source of bugs: one editable balance number per wallet, simple to render and impossible to audit. I built SentinelPay to prove the opposite: IDR and USD balances, transfers and a readable history where every movement posts to an append-only double-entry journal, so a balance is always derived — never edited.",
+    summary: "In the enterprise projects I worked on, the ledger was often the source of bugs: one editable balance number per wallet, simple to render and impossible to audit. I built SentinelPay to prove the opposite: IDR and USD balances, transfers and a readable history where every movement posts to an append-only double-entry journal, so a balance is always derived — never edited.",
     impact: [
       "Result — every fund movement is atomic, idempotent where it matters, and posted as a balanced journal, so reconciliation is a query instead of a trust assumption.",
       "The UI renders only API data — no fabricated balances or transactions anywhere on screen.",
       "Layered security in place: HttpOnly Redis-backed sessions, CSRF-bound state changes, Argon2id passwords, TOTP MFA plus a transaction PIN, and step-up verification before money moves.",
     ],
     contributions: [
-      "Action — built the NestJS API and React SPA together: Redis-backed HttpOnly sessions, a session-bound CSRF token and an exact Origin allowlist for every unsafe request",
-      "Designed the double-entry ledger and the transfer engine: deposits, withdrawals, reversals and refunds post balanced journals inside one PostgreSQL transaction with row locks and idempotency keys",
-      "Implemented TOTP MFA with HKDF-derived AES-256-GCM encrypted secrets, one-time recovery codes, a transaction PIN and 5-minute step-up for money movement",
-      "Set up deny-by-default RBAC — 32 permissions across 20 staff roles; navigation, route guards and action buttons are generated from the server permission list while the API enforces each permission independently of the UI",
-      "Shipped the delivery pipeline: Docker Compose for dev and a production stack with two API replicas behind nginx, plus CI for typecheck, lint, API E2E against real services, image builds, dependency audit and a gitleaks secret scan",
-      "Wired Datadog in for monitoring — APM traces and JSON logs tagged with the API's request correlation ID, dashboards on the in-process metrics snapshot (requests, status classes, latency, memory), and liveness/readiness probes as the deployment gate",
+      "Ledger — Double-entry, append-only journal. Balance always derived, never edited. Idempotency-Key + DB transaction + row lock, so no double-submit and no negative balance",
+      "Auth & API Security — JWT + RBAC, TOTP MFA, HttpOnly cookie (no localStorage), Helmet CSP/HSTS, DTO validation, Redis rate limiting",
+      "Observability — Audit log for every sensitive action, structured logging, Datadog APM",
     ],
     metrics: [
       { value: "151", label: "Tests passing (API unit + E2E + web)" },
       { value: "Double-entry", label: "Append-only ledger, BigInt minor units" },
-      { value: "20 roles", label: "Staff RBAC over 32 permissions" },
+      { value: "JWT + RBAC", label: "deny-by-default, TOTP MFA" },
       { value: "18", label: "Checksummed SQL migrations" },
     ],
     tech: ["React", "TypeScript", "NestJS", "PostgreSQL", "Redis", "Docker", "Datadog"],
@@ -101,21 +98,21 @@ const caseStudiesRaw: CaseStudy[] = [
     topLabel: "Client Work • Frontend + Architecture",
     image: "/gis.png",
     role: "Solo Frontend + Architecture",
-    summary: "Problem — the dispatch map lagged 30 seconds on the low-end Android tablets used inside the warehouses. 2,000 dispatchers at peak, 1.2M parcels/year, and drivers waiting outside while the screen caught up.",
+    summary: "The dispatch map lagged 30 seconds on the low-end Android tablets used inside the warehouses. 2,000 dispatchers at peak, 1.2M parcels/year, and drivers waiting outside while the screen caught up.",
     impact: [
-      "Result — map latency 30s → 1s (97%) on the same warehouse tablets.",
+      "Result — map latency 30s → <1s (97%) on the same warehouse tablets.",
       "LCP 8.1s → 2.4s after code-splitting the map, so dispatchers see parcels before the rest of the app finishes loading.",
       "One realtime pipeline now serves 2,000 dispatchers at peak across 1.2M parcels/year.",
+      "35% fewer UI defects per sprint after the Figma-token design system.",
     ],
     contributions: [
-      "Action — rebuilt the realtime client: position events arrive over WebSocket and are applied as deltas straight to the map, no polling loop",
-      "Moved map rendering off the main thread into a Web Worker so the UI stays responsive on low-end Android tablets",
-      "Code-split Leaflet so the map bundle only loads on the screens that actually draw it",
-      "Split global state into per-domain Zustand stores — 6 squads shipping without stepping on each other",
-      "Replaced the legacy UI kit with a Figma token-based design system — 35% fewer UI defects per sprint",
+      "Split the WebSocket: WS /ws/tracking for <1s live positions + REST /api/parcels for routing, auth and history",
+      "Zustand per domain — not a single global store, so six squads ship without colliding",
+      "Leaflet code-split + Web Worker + virtualization — map rendering moved off the main thread",
+      "Mock data only — no company code or real user data (NDA-safe)",
     ],
     metrics: [
-      { value: "30s → 1s", label: "Map lag (97%)" },
+      { value: "30s → <1s", label: "Map lag (97%)" },
       { value: "8.1s → 2.4s", label: "LCP on low-end tablets" },
       { value: "1.2M", label: "Parcels / year" },
       { value: "2,000", label: "Dispatchers at peak" },
@@ -152,7 +149,7 @@ const caseStudiesRaw: CaseStudy[] = [
     topLabel: "Employer Project • Telco WhatsApp BSP • CPaaS",
     image: "/Telin.png",
     role: "Senior Frontend Engineer",
-    summary: "Problem — WABA onboarding and the unified inbox confused the businesses onboarding onto the platform. 10M+ users behind it, and every unclear step turned into a support ticket.",
+    summary: "WABA onboarding and the unified inbox confused the businesses onboarding onto the platform. 10M+ users behind it, and every unclear step turned into a support ticket.",
     impact: [
       "Result — Accessibility score 62 → 95.",
       "WABA onboarding 5 steps → 2 steps.",
@@ -343,43 +340,52 @@ const techGroups = [
     title: "Frontend Core",
     items: [
       { name: "React", tip: "Connectivity+ data grid, Logistics map client, and my own R&D wallet. Hooks + per-domain state." },
-      { name: "Next.js 14", tip: "Logistics Tracking — route-level code splitting so the map bundle loads only where it is drawn. Also this portfolio." },
+      { name: "Next.js", tip: "Logistics Tracking — route-level code splitting so the map bundle loads only where it is drawn. Also this portfolio." },
       { name: "TypeScript", tip: "Every case study here. Strict mode on new codebases." },
-      { name: "Angular 2-17", tip: "Telin NeuAPIX, XLSmart EWP, ADA bizmsgcore — lazy modules, Material, RBAC." },
-      { name: "RxJS", tip: "Streams behind the Angular dashboards: status updates and form validation without re-rendering the whole screen." },
-      { name: "NgRx", tip: "Store pattern for large multi-team Angular dashboards; on React I use per-domain Zustand stores instead." },
-    ],
-  },
-  {
-    icon: Gauge,
-    title: "Performance",
-    items: [
-      { name: "WebSocket", tip: "Realtime position events on the logistics map, live connection status in the 50k-row grid. 30s lag → 1s." },
-      { name: "Web Worker", tip: "Map rendering moved off the main thread so the UI stays responsive on low-end warehouse tablets." },
-      { name: "Leaflet", tip: "The map layer itself, split per route: LCP 8.1s → 2.4s." },
-      { name: "Virtualization", tip: "react-window on a 50,000-row grid — 5fps → 60fps on the same hardware." },
-      { name: "LCP Optimization", tip: "Measure on the real device first: cold start 40% faster after route-level splitting." },
+      { name: "Zustand", tip: "Per-domain state on the Logistics map client — six squads shipping without one global store." },
+      { name: "Tailwind CSS", tip: "Utility-first styling — this portfolio and the token-based UI kits I shipped." },
     ],
   },
   {
     icon: Shield,
-    title: "Security & Banking",
+    title: "Backend & Security",
     items: [
-      { name: "OWASP Top 10", tip: "Threat model and OWASP control mapping written per project, not a checkbox exercise." },
-      { name: "DOMPurify", tip: "Anything that reaches the DOM as HTML — inbox bodies and template previews — is sanitized before render." },
-      { name: "Helmet", tip: "Secure response headers on the Node services in front of these UIs." },
-      { name: "httpOnly cookies", tip: "Sessions never live in browser storage — no script can read them." },
-      { name: "JWT", tip: "Token auth verified server-side; the UI never decides what a role can do." },
-      { name: "OAuth2", tip: "Delegated consent flows, including Meta Embedded Signup for WhatsApp Business Account onboarding." },
-      { name: "OJK & BI Compliance", tip: "Joint financial system at Bank BTPN built to OJK & BI rules." },
+      { name: "NestJS", tip: "SentinelPay API — the money path: double-entry ledger, transfers and RBAC." },
+      { name: "PostgreSQL", tip: "SentinelPay ledger and transactions — append-only journals with row locks." },
+      { name: "TypeORM", tip: "Checksummed SQL migrations for the SentinelPay schema." },
+      { name: "Redis", tip: "HttpOnly sessions and rate-limit buckets behind SentinelPay." },
+      { name: "JWT + RBAC", tip: "Deny-by-default permissions — the API enforces each one independently of the UI." },
+      { name: "Docker", tip: "SentinelPay dev Compose and a production stack behind nginx." },
+    ],
+  },
+  {
+    icon: Gauge,
+    title: "Performance & Tooling",
+    items: [
+      { name: "Web Performance", tip: "LCP 8.1s → 2.4s on low-end tablets, Web Workers off the main thread, react-window virtualization on a 50k-row grid." },
+      { name: "Leaflet", tip: "The map layer itself, split per route: LCP 8.1s → 2.4s." },
+      { name: "WebSocket", tip: "Realtime position events on the logistics map, live connection status in the 50k-row grid. 30s lag → <1s." },
+      { name: "TanStack Query", tip: "Server-state and caching in the SentinelPay web client." },
+    ],
+  },
+  {
+    icon: Layers,
+    title: "Also / Second Stack",
+    items: [
+      { name: "Angular 2-17", tip: "Telin NeuAPIX, XLSmart EWP, ADA bizmsgcore — lazy modules, Material, RBAC." },
+      { name: "RxJS", tip: "Streams behind the Angular dashboards: status updates and form validation without re-rendering the whole screen." },
+      { name: "NgRx", tip: "Store pattern for large multi-team Angular dashboards; on React I use per-domain Zustand stores instead." },
+      { name: "Vue", tip: "Second-stack UI framework." },
     ],
   },
 ]
 
 const trustedBy = [
   { name: "Telin NeuAPIX", note: "WhatsApp BSP · CPaaS" },
-  { name: "XLSmart", note: "BTS & office permit compliance" },
-  { name: "ADA Asia", note: "WhatsApp BSP · BizMsgCore" },
+  { name: "Connectivity+", note: "XL Axiata · Enterprise data portal" },
+  { name: "Axonet Open API", note: "Open API platform" },
+  { name: "ADA Business Messaging Core", note: "WhatsApp BSP · BizMsgCore" },
+  { name: "E-Working Permit", note: "XLSmart · permit compliance" },
   { name: "National Logistics", note: "Real-time parcel tracking" },
 ]
 
@@ -418,7 +424,7 @@ const howIWork = [
 ]
 
 const trustBadges = [
-  { value: "30s → 1s", label: "Logistics map lag (97%)" },
+  { value: "30s → <1s", label: "Logistics map lag (97%)" },
   { value: "8.1s → 2.4s", label: "LCP, low-end tablets" },
   { value: "10M+ users", label: "Telin WhatsApp BSP" },
 ]
@@ -559,7 +565,7 @@ export default function HomePage() {
 
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">Dedi Kusniadi</h1>
             <h2 className="mt-4 max-w-xl text-2xl font-bold leading-tight text-primary/90 sm:text-[28px]">
-              Senior Frontend Engineer • Ex-Axiata Digital Labs • Angular / React / Next.js
+              Senior Frontend Engineer • Ex-Axiata Digital Labs • React / Next.js / TypeScript / NestJS
             </h2>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
               I help enterprise teams fix slow maps, heavy dashboards, and confusing portals — without rewriting everything. From API to UI.
@@ -599,7 +605,7 @@ export default function HomePage() {
                     <p className="flex items-center gap-2 text-[13px] font-bold">
                       <span className="h-2 w-2 animate-pulse rounded-full bg-success" />Ex-Axiata Digital Labs
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">React / Next.js / Angular</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">React / Next.js / TypeScript / NestJS</p>
                   </div>
                 </div>
               </div>
@@ -639,7 +645,8 @@ export default function HomePage() {
             <p className="kicker mb-4">About Me</p>
             <h2 className="section-head">Building Better Digital Experiences</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              10 years fixing slow dashboards at Axiata Digital Labs, Telin, and national logistics. I hate when users wait 30 seconds just to see a map. My job is to make enterprise software feel fast and obvious — without a big-bang rewrite.
+              13 years building software, the last 6 focused on frontend for high-traffic products. I help enterprise teams fix slow maps, heavy dashboards, and confusing portals — without rewriting everything. From API to UI.
+              Most problems I solve are not about missing features. They are about performance, scale, and security that breaks under real-world load.
             </p>
             <Button asChild variant="outline" className="btn-pill mt-6 border-primary/40 bg-card px-5 text-primary hover:bg-secondary">
               <a href="#experience">More About Me <ArrowRight className="ml-2 h-4 w-4" /></a>
@@ -1088,7 +1095,7 @@ export default function HomePage() {
             <div className="relative grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div>
                 <p className="kicker mb-4">Contact</p>
-                <h2 className="section-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-black text-foreground">Let's fix what's slow, heavy, or confusing</h2>
+                <h2 className="section-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-black text-foreground">Let's fix what's slow, heavy, or insecure</h2>
                 <p className="mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-foreground">
                   Open to Senior Frontend roles — full-time or contract, remote or hybrid. Available immediately,
                   ready for a technical assessment, and ready to join on your start date.
@@ -1172,7 +1179,7 @@ export default function HomePage() {
             <span className="logo-mark h-9 w-9 text-xs">DK</span>
             <span className="leading-tight">
               <span className="block text-sm font-bold">Dedi Kusniadi</span>
-              <span className="block text-xs text-muted-foreground">Senior Frontend Engineer • Angular / React / Next.js</span>
+              <span className="block text-xs text-muted-foreground">Senior Frontend Engineer • React / Next.js / TypeScript / NestJS</span>
             </span>
           </a>
 
