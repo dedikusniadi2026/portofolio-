@@ -32,7 +32,8 @@ interface CaseStudy {
   topLabel: string;
   image?: string; role: string; summary: string; impact?: string[];
   contributions: string[]; metrics: Metric[]; tech: string[];
-  arch: ArchLayer[]; archNote: string; didntWork: string; codeNote: string; ctaLabel: string; cardCtaLabel?: string; photoNote?: string; ctaOnly?: boolean
+  arch: ArchLayer[]; archNote: string; didntWork: string; codeNote: string; ctaLabel: string; cardCtaLabel?: string; photoNote?: string; ctaOnly?: boolean;
+  codeLinks?: { label: string; href: string }[]; reviewNotes?: string[]; publicNote?: string
 }
 
 const caseStudiesRaw: CaseStudy[] = [
@@ -77,7 +78,15 @@ const caseStudiesRaw: CaseStudy[] = [
     ],
     archNote: "One API owns both the session and the money path, so the client is never trusted with a balance: journals live in PostgreSQL and Redis only holds sessions plus rate-limit buckets. The SPA and /api/ share one origin behind nginx, which is what makes SameSite=Lax with an exact Origin match enough for CSRF. Datadog sits outside that path — traces and logs carry the same correlation ID the API generates, so one slow transfer is searchable end to end without touching the ledger.",
     didntWork: "Early version kept the session in browser storage and stored one balance number per wallet — simple to render, impossible to audit. Moved sessions into HttpOnly Redis-backed cookies and derived every balance from the ledger; the extra join cost is worth paying because reconciliation became a query.",
-    codeNote: "Code private under NDA — Demo & walkthrough available in interview.",
+    codeNote: "Code: Public — Code: https://github.com/dedikusniadi2026/SentinelPay- | Demo: https://www.dedikusniadi.my.id/",
+    codeLinks: [
+      { label: "Demo", href: "https://www.dedikusniadi.my.id/" },
+      { label: "Code", href: "https://github.com/dedikusniadi2026/SentinelPay-" },
+    ],
+    reviewNotes: [
+      "How to review SentinelPay in 30 seconds: API: apps/api/src/ledger/ → apps/api/src/transactions/ → apps/api/src/auth/ | Web: apps/web/src/features/wallets/ → apps/web/src/features/transactions/",
+    ],
+    publicNote: "Public code, OWASP Top 10 hardened. HttpOnly cookie auth (no localStorage), Helmet CSP/HSTS, DOMPurify XSS sanitization, CSRF SameSite+token, Redis rate limiting, audit logging.",
     ctaLabel: "Request Walkthrough",
     cardCtaLabel: "Request Walkthrough",
     photoNote: "SentinelPay sign-in — dark/gold brand variant, no user data.",
@@ -120,7 +129,16 @@ const caseStudiesRaw: CaseStudy[] = [
     ],
     archNote: "The browser only pays for what it shows: the map bundle splits per route, position events come over the socket as deltas and are patched straight into the markers, and the heavy rendering work sits in a Web Worker so the main thread keeps the UI responsive on warehouse-grade Android tablets.",
     didntWork: "First version pushed everything down one WebSocket and kept a single global store. The map froze whenever another service was slow, and six squads kept colliding in one state tree. Split it: only tracking events on the socket, state per domain.",
-    codeNote: "Code private under NDA — Demo & walkthrough available in interview.",
+    codeNote: "Code: Public rebuild — FE Code: https://github.com/dedikusniadi2026/logistics-tracking-fe · BE Code: https://github.com/dedikusniadi2026/logistics-tracking-be | Enterprise code stays under NDA.",
+    codeLinks: [
+      { label: "FE Code", href: "https://github.com/dedikusniadi2026/logistics-tracking-fe" },
+      { label: "BE Code", href: "https://github.com/dedikusniadi2026/logistics-tracking-be" },
+      { label: "Demo", href: "#contact" },
+    ],
+    reviewNotes: [
+      "How to review FE: src/store/trackingStore.ts → src/modules/tracking/useTrackingSocket.ts → src/modules/map/MapView.tsx",
+      "How to review BE: src/tracking/tracking.gateway.ts → src/parcels/parcels.service.ts",
+    ],
     ctaLabel: "Request Walkthrough",
     photoNote: "Dispatch console and live map view — client data removed.",
   },
@@ -936,11 +954,41 @@ export default function HomePage() {
                       ]}
                     />
 
-                    <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-border bg-muted/50 px-3.5 py-3">
-                      <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                      <p className="text-[11px] leading-relaxed text-muted-foreground">
-                        <span className="font-bold text-foreground">Code access:</span> {cs.codeNote}
-                      </p>
+                    <div className="mt-6 rounded-xl border border-border bg-muted/50 px-3.5 py-3">
+                      <div className="flex items-start gap-2.5">
+                        {cs.codeLinks
+                          ? <Code2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                          : <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
+                        <p className="text-[11px] leading-relaxed text-muted-foreground">
+                          <span className="font-bold text-foreground">Code access:</span> {cs.codeNote}
+                        </p>
+                      </div>
+                      {cs.codeLinks && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {cs.codeLinks.map(({ label, href }) => {
+                            const external = /^https?:\/\//i.test(href)
+                            return (
+                              <Button asChild key={label} size="sm" variant="outline"
+                                      className="btn-pill h-9 border-border bg-card px-3 text-xs hover:bg-secondary">
+                                <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                                  {external ? <Github className="mr-1.5 h-3.5 w-3.5" /> : <Mail className="mr-1.5 h-3.5 w-3.5" />}
+                                  {label}
+                                </a>
+                              </Button>
+                            )
+                          })}
+                        </div>
+                      )}
+                      {cs.reviewNotes && (
+                        <div className="mt-3 space-y-1.5 border-t border-border pt-3">
+                          {cs.reviewNotes.map((line) => (
+                            <p key={line} className="text-[11px] leading-relaxed text-muted-foreground">{line}</p>
+                          ))}
+                        </div>
+                      )}
+                      {cs.publicNote && (
+                        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">{cs.publicNote}</p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1115,7 +1163,7 @@ export default function HomePage() {
             Ready for assessment, ready to join on your start date.
           </p>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Code private under NDA — Demo &amp; walkthrough available in interview.
+            Public code on GitHub: Logistics rebuild (FE + BE) &amp; SentinelPay — Enterprise client code stays under NDA. Demo &amp; walkthrough available in interview.
           </p>
         </div>
 
