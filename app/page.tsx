@@ -383,7 +383,7 @@ const techGroups = [
 const trustedBy = [
   { name: "Telin NeuAPIX", note: "WhatsApp BSP · CPaaS" },
   { name: "Connectivity+", note: "XL Axiata · Enterprise data portal" },
-  { name: "Axonet Open API", note: "Open API platform" },
+  { name: "Axonect API Manager", note: "OEnterprise API platform" },
   { name: "ADA Business Messaging Core", note: "WhatsApp BSP · BizMsgCore" },
   { name: "E-Working Permit", note: "XLSmart · permit compliance" },
   { name: "National Logistics", note: "Real-time parcel tracking" },
