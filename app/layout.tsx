@@ -10,7 +10,7 @@ const PROFILE_IMAGE = `${SITE_URL}/images/dedi-cutout-2026.png`;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Dedi Kusniadi | Senior Frontend Engineer — React, Next.js, Angular",
-  description: "Senior Frontend Engineer, Ex-Axiata Digital Labs. React, Next.js and NestJS. I fix slow maps, heavy data grids and confusing enterprise portals — 30s → <1s map lag, 5fps → 60fps on a 50k-row grid, LCP 8.1s → 2.4s. Bandung, remote / hybrid, available immediately.",
+  description: "Senior Frontend Engineer, Ex-Axiata Digital Labs. React, Next.js and NestJS. I fix slow maps, heavy data grids and confusing enterprise portals — 30s → <1s map lag, 5fps → 60fps on a 50k-row grid, LCP 8.1s → 2.4s. Available immediately — onsite / hybrid / remote.",
   keywords: ["Dedi Kusniadi", "Senior Frontend Engineer", "React", "Next.js", "Angular", "TypeScript", "RxJS", "NgRx", "Web Performance", "Enterprise Frontend", "Remote"],
   authors: [{ name: "Dedi Kusniadi", url: SITE_URL }],
   creator: "Dedi Kusniadi",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon-v2.ico" },
   openGraph: {
     title: "Dedi Kusniadi | Senior Frontend Engineer — React, Next.js, Angular",
-    description: "Ex-Axiata Digital Labs. Logistics map lag 30s → <1s for 2,000 dispatchers, 5fps → 60fps on a 50k-row grid, WhatsApp BSP dashboards for 10M+ users. Available immediately — remote / hybrid.",
+    description: "Ex-Axiata Digital Labs. Logistics map lag 30s → <1s for 2,000 dispatchers, 5fps → 60fps on a 50k-row grid, WhatsApp BSP dashboards for 10M+ users. Available immediately — onsite / hybrid / remote.",
     url: SITE_URL,
     siteName: "Dedi Kusniadi Portfolio",
     images: [{
@@ -55,9 +55,9 @@ const jsonLd = {
       url: SITE_URL,
       image: PROFILE_IMAGE,
       jobTitle: "Senior Frontend Engineer",
-      description: "Senior Frontend Engineer — React, Next.js and NestJS. Ex-Axiata Digital Labs, based in Bandung. Available immediately for full-time or contract roles, remote / hybrid.",
+      description: "Senior Frontend Engineer — React, Next.js and NestJS. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles, onsite / hybrid / remote.",
       address: { "@type": "PostalAddress", addressCountry: "ID" },
-      worksFor: { "@type": "Organization", name: "Open to Work — Remote / Hybrid" },
+      worksFor: { "@type": "Organization", name: "Open to Work — Fullstack / Web Engineer" },
       sameAs: [
         "https://github.com/dedikusniadi2026",
         "https://www.linkedin.com/in/dedi-kusniadi",

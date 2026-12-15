@@ -47,7 +47,7 @@ const caseStudiesRaw: CaseStudy[] = [
     topLabel: "Personal R&D • 2026 — Present",
     image: "/sentinelpay-light.png",
     role: "Full-Stack R&D — personal project",
-    summary: "In the enterprise projects I worked on, the ledger was often the source of bugs: one editable balance number per wallet, simple to render and impossible to audit. I built SentinelPay to prove the opposite: IDR and USD balances, transfers and a readable history where every movement posts to an append-only double-entry journal, so a balance is always derived — never edited.",
+    summary: "In the enterprise projects I worked on, the ledger was often the source of bugs: one editable balance number per wallet, simple to render and impossible to audit. I built SentinelPay to prove the opposite: IDR and USD balances, transfers and a readable history where every movement posts to an append-only double-entry journal, so a balance is always derived — never edited. Built with React.js, Node.js, NestJS, RESTful API, PostgreSQL, and Git — end-to-end from frontend to backend.",
     impact: [
       "Result — every fund movement is atomic, idempotent where it matters, and posted as a balanced journal, so reconciliation is a query instead of a trust assumption.",
       "The UI renders only API data — no fabricated balances or transactions anywhere on screen.",
@@ -64,7 +64,7 @@ const caseStudiesRaw: CaseStudy[] = [
       { value: "JWT + RBAC", label: "deny-by-default, TOTP MFA" },
       { value: "18", label: "Checksummed SQL migrations" },
     ],
-    tech: ["React", "TypeScript", "NestJS", "PostgreSQL", "Redis", "Docker", "Datadog"],
+    tech: ["React.js", "TypeScript", "Node.js", "NestJS", "RESTful API", "PostgreSQL", "Redis", "Docker", "Datadog", "Git"],
     arch: [
       { label: "Edge", items: ["nginx", "TLS terminator"] },
       { label: "Client", items: ["React SPA", "TanStack Query", "Zod forms"] },
@@ -117,7 +117,7 @@ const caseStudiesRaw: CaseStudy[] = [
       { value: "1.2M", label: "Parcels / year" },
       { value: "2,000", label: "Dispatchers at peak" },
     ],
-    tech: ["Next.js", "TypeScript", "Zustand", "Leaflet", "WebSocket"],
+    tech: ["React.js", "Next.js", "TypeScript", "Node.js", "RESTful API", "Zustand", "Leaflet", "WebSocket", "Bootstrap / CSS / Sass", "Git"],
     arch: [
       { label: "Client", items: ["Next.js app", "Leaflet map", "Web Worker"] },
       { label: "State", items: ["Zustand store per domain", "Delta-applied positions"] },
@@ -168,7 +168,7 @@ const caseStudiesRaw: CaseStudy[] = [
       { value: "-30%", label: "Support tickets" },
       { value: "10M+", label: "Users" },
     ],
-    tech: ["Angular", "React", "TypeScript", "WhatsApp Cloud API", "Figma Tokens"],
+    tech: ["React.js", "Angular", "TypeScript", "Node.js", "RESTful API", "WhatsApp Cloud API", "Figma Tokens", "Bootstrap / CSS", "Git"],
     arch: [
       { label: "Client", items: ["Angular / React app", "Embedded Signup", "Unified Inbox"] },
       { label: "Modules", items: ["Lazy channel modules", "Login-first bundle"] },
@@ -208,7 +208,7 @@ const caseStudiesRaw: CaseStudy[] = [
       { value: "10K+", label: "Permits / month" },
       { value: "100%", label: "Paperless" },
     ],
-    tech: ["Angular","TypeScript","Angular Material","Camera API","RBAC","REST","PDF Gen"],
+    tech: ["React.js","Angular","TypeScript","Node.js","RESTful API","Angular Material","Camera API","RBAC","PDF Gen","Bootstrap / CSS","Git"],
     arch: [
       { label: "Edge", items: ["CDN"] },
       { label: "Client", items: ["Angular SPA", "Step wizard", "Camera API"] },
@@ -247,7 +247,7 @@ const caseStudiesRaw: CaseStudy[] = [
       { value: "BSP", label: "WhatsApp Business Provider" },
       { value: "40% faster", label: "Cold start after split" },
     ],
-    tech: ["Angular", "TypeScript", "Angular Material", "MSAL", "REST", "WhatsApp Business API"],
+    tech: ["React.js","Angular","TypeScript","Node.js","RESTful API","Angular Material","MSAL","WhatsApp Business API","Bootstrap / CSS","Git"],
     arch: [
       { label: "Edge", items: ["CDN", "CloudFront"] },
       { label: "Client", items: ["Angular SPA", "MSAL Auth", "Multi-channel inbox"] },
@@ -290,7 +290,7 @@ const caseStudiesRaw: CaseStudy[] = [
       { value: "40% faster", label: "Cold start after split" },
       { value: "Realtime", label: "Status over WebSocket" },
     ],
-    tech: ["React", "TypeScript", "Ant Design", "react-window", "WebSocket"],
+    tech: ["React.js","TypeScript","Node.js","RESTful API","Ant Design","react-window","WebSocket","Bootstrap / CSS","Git"],
     arch: [
       { label: "Client", items: ["React + TypeScript", "Ant Design table semantics"] },
       { label: "Grid", items: ["react-window virtualization", "Only visible rows render"] },
@@ -306,7 +306,8 @@ const caseStudiesRaw: CaseStudy[] = [
   },
 ]
 
-const caseStudies = caseStudiesRaw.slice().sort((a, b) => a.index.localeCompare(b.index))
+const projectOrder = ["02", "01", "03", "04", "05", "06"]
+const caseStudies = caseStudiesRaw.slice().sort((a, b) => projectOrder.indexOf(a.index) - projectOrder.indexOf(b.index))
 
 interface Experience { company: string; role: string; period: string; note?: string }
 
@@ -339,22 +340,30 @@ const techGroups = [
     icon: MonitorSmartphone,
     title: "Frontend Core",
     items: [
-      { name: "React", tip: "Connectivity+ data grid, Logistics map client, and my own R&D wallet. Hooks + per-domain state." },
+      { name: "React.js", tip: "Connectivity+ data grid, Logistics map client, and my own R&D wallet. Hooks + per-domain state." },
       { name: "Next.js", tip: "Logistics Tracking — route-level code splitting so the map bundle loads only where it is drawn. Also this portfolio." },
       { name: "TypeScript", tip: "Every case study here. Strict mode on new codebases." },
-      { name: "Zustand", tip: "Per-domain state on the Logistics map client — six squads shipping without one global store." },
+      { name: "JavaScript", tip: "ES6+ — the base under React, Next.js and Node across every project." },
+      { name: "Bootstrap", tip: "Responsive grid, forms and utility components on earlier enterprise dashboards." },
+      { name: "CSS / Sass", tip: "Custom design tokens and Sass-based styling across the UI kits I shipped." },
+      { name: "HTML5", tip: "Semantic, accessible markup — the foundation of every screen here." },
       { name: "Tailwind CSS", tip: "Utility-first styling — this portfolio and the token-based UI kits I shipped." },
+      { name: "Zustand", tip: "Per-domain state on the Logistics map client — six squads shipping without one global store." },
+      { name: "TanStack Query", tip: "Server-state and caching in the SentinelPay web client." },
     ],
   },
   {
     icon: Shield,
     title: "Backend & Security",
     items: [
+      { name: "Node.js", tip: "Runtime behind the NestJS API and the build tooling across projects." },
       { name: "NestJS", tip: "SentinelPay API — the money path: double-entry ledger, transfers and RBAC." },
+      { name: "RESTful API", tip: "Resource APIs consumed by every dashboard — map, wallet and data-grid clients." },
       { name: "PostgreSQL", tip: "SentinelPay ledger and transactions — append-only journals with row locks." },
-      { name: "TypeORM", tip: "Checksummed SQL migrations for the SentinelPay schema." },
       { name: "Redis", tip: "HttpOnly sessions and rate-limit buckets behind SentinelPay." },
-      { name: "JWT + RBAC", tip: "Deny-by-default permissions — the API enforces each one independently of the UI." },
+      { name: "Git", tip: "Version control and CI across every codebase." },
+      { name: "JWT", tip: "Token auth verified server-side; the UI never decides what a role can do." },
+      { name: "OAuth2", tip: "Delegated consent and third-party login flows across the enterprise platforms." },
       { name: "Docker", tip: "SentinelPay dev Compose and a production stack behind nginx." },
     ],
   },
@@ -414,12 +423,12 @@ const howIWork = [
   {
     title: "Ship Every Sprint",
     weeks: "Ongoing",
-    body: "Small increments behind feature flags, one domain module per squad, and a performance budget checked before and after every release. You get working software each sprint instead of a big-bang rewrite at the end of the quarter.",
+    body: "Small increments behind feature flags, one domain module per squad, and a performance budget checked before and after every release. I plan and deliverables in Agile Scrum approach — working software every sprint instead of a big-bang rewrite at the end of the quarter.",
   },
   {
     title: "Handover",
     weeks: "Final weeks",
-    body: "Docs, design tokens, component patterns and a live walkthrough, so the team keeps shipping without me. Handover should not be a cliff.",
+    body: "Docs, scope requirements, logical and technical designs, testing and implementation plans, design tokens, component patterns and a live walkthrough, so the team keeps shipping without me. Handover should not be a cliff.",
   },
 ]
 
@@ -497,7 +506,7 @@ export default function HomePage() {
     document.body.removeChild(link)
   }
 
-  const heroProject = caseStudies.find((cs) => cs.index === "01") ?? caseStudies[0]
+  const heroProject = caseStudies[0]
   const supportingProjects = caseStudies.filter((cs) => !cs.ctaOnly && cs.index !== heroProject.index)
 
   return (
@@ -560,18 +569,21 @@ export default function HomePage() {
           <div className="animate-fade-in-up relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-semibold shadow-sm">
               <span className="h-2 w-2 animate-pulse rounded-full bg-success" />
-              Available Immediately • Remote / Hybrid
+              Available Immediately • Open to Onsite in Jakarta • Full-time &amp; Contract
             </span>
 
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">Dedi Kusniadi</h1>
             <h2 className="mt-4 max-w-xl text-2xl font-bold leading-tight text-primary/90 sm:text-[28px]">
               Senior Frontend Engineer • Ex-Axiata Digital Labs • React / Next.js / TypeScript / NestJS
             </h2>
+            <p className="mt-3 max-w-xl text-[13px] font-bold tracking-wide text-foreground">
+              React.js • TypeScript • Node.js • RESTful API • Git • Bootstrap / CSS / Sass
+            </p>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
               I help enterprise teams fix slow maps, heavy dashboards, and confusing portals — without rewriting everything. From API to UI.
             </p>
             <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              Bandung, Indonesia • Remote / Hybrid • Full-time &amp; Contract • Available Immediately
+              Jakarta, Indonesia • Onsite / Hybrid / Remote
             </p>
 
             <ul className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
@@ -1097,7 +1109,7 @@ export default function HomePage() {
                 <p className="kicker mb-4">Contact</p>
                 <h2 className="section-head text-[clamp(1.8rem,3.6vw,2.6rem)] font-black text-foreground">Let's fix what's slow, heavy, or insecure</h2>
                 <p className="mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-foreground">
-                  Open to Senior Frontend roles — full-time or contract, remote or hybrid. Available immediately,
+                  Open to Fullstack Developer / Web Engineer roles — full-time or contract, onsite / hybrid / remote. Available immediately,
                   ready for a technical assessment, and ready to join on your start date.
                   I usually reply within a day.
                 </p>
@@ -1118,8 +1130,8 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-foreground/70">
-                  <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />Bandung, Indonesia (WIB)</span>
-                  <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-primary" />Remote / Hybrid</span>
+                  <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />Jakarta, Indonesia • Onsite / Hybrid / Remote</span>
+                  <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-primary" />Full-time &amp; Contract</span>
                   <span className="inline-flex items-center gap-2"><Briefcase className="h-4 w-4 text-primary" />Available Immediately</span>
                 </div>
 
@@ -1140,7 +1152,7 @@ export default function HomePage() {
       <footer className="border-t border-border bg-card">
         <div className="shell border-b border-border py-10">
           <p className="kicker mb-3">Let&apos;s Talk</p>
-          <p className="text-sm font-bold">Bandung, Indonesia • Remote / Hybrid • Available Immediately</p>
+          <p className="text-sm font-bold">Jakarta, Indonesia • Onsite / Hybrid / Remote • Available Immediately</p>
 
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Button size="sm" variant="outline" onClick={handleDownload}
@@ -1166,7 +1178,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Open to Senior Frontend / Full-Stack roles — Remote Full-time &amp; Contract. Available Immediately.
+            Open to Fullstack Developer / Web Engineer roles — Full-time &amp; Contract • Onsite / Hybrid / Remote. Available Immediately.
             Ready for assessment, ready to join on your start date.
           </p>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
