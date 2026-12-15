@@ -9,15 +9,15 @@ const PROFILE_IMAGE = `${SITE_URL}/images/dedi-cutout-2026.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Dedi Kusniadi | Senior Frontend Engineer — React, Next.js, Angular",
-  description: "Senior Frontend Engineer, Ex-Axiata Digital Labs. React, Next.js and NestJS. I fix slow maps, heavy data grids and confusing enterprise portals — 30s → <1s map lag, 5fps → 60fps on a 50k-row grid, LCP 8.1s → 2.4s. Available immediately — onsite / hybrid / remote.",
-  keywords: ["Dedi Kusniadi", "Senior Frontend Engineer", "React", "Next.js", "Angular", "TypeScript", "RxJS", "NgRx", "Web Performance", "Enterprise Frontend", "Remote"],
+  title: "Dedi Kusniadi | Fullstack Developer (Frontend-Focused) — React.js / Node.js / TypeScript",
+  description: "Fullstack Developer (Frontend-Focused), Ex-Axiata Digital Labs. React.js / Node.js / TypeScript. I fix slow maps, heavy data grids and confusing enterprise portals — 30s → <1s map lag, 5fps → 60fps on a 50k-row grid, LCP 8.1s → 2.4s. Available immediately — onsite / hybrid / remote.",
+  keywords: ["Dedi Kusniadi", "Fullstack Developer", "React", "Next.js", "Angular", "TypeScript", "RxJS", "NgRx", "Web Performance", "Enterprise Frontend", "Remote"],
   authors: [{ name: "Dedi Kusniadi", url: SITE_URL }],
   creator: "Dedi Kusniadi",
   alternates: { canonical: "/" },
   icons: { icon: "/favicon-v2.ico" },
   openGraph: {
-    title: "Dedi Kusniadi | Senior Frontend Engineer — React, Next.js, Angular",
+    title: "Dedi Kusniadi | Fullstack Developer (Frontend-Focused) — React.js / Node.js / TypeScript",
     description: "Ex-Axiata Digital Labs. Logistics map lag 30s → <1s for 2,000 dispatchers, 5fps → 60fps on a 50k-row grid, WhatsApp BSP dashboards for 10M+ users. Available immediately — onsite / hybrid / remote.",
     url: SITE_URL,
     siteName: "Dedi Kusniadi Portfolio",
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
       url: PROFILE_IMAGE,
       width: 1200,
       height: 630,
-      alt: "Dedi Kusniadi — Senior Frontend Engineer"
+      alt: "Dedi Kusniadi — Fullstack Developer (Frontend-Focused)"
     }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dedi Kusniadi | Senior Frontend Engineer",
-    description: "Senior Frontend Engineer — React, Next.js, TypeScript, Angular. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles.",
+    title: "Dedi Kusniadi | Fullstack Developer (Frontend-Focused)",
+    description: "Fullstack Developer (Frontend-Focused) — React.js / Node.js / TypeScript. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles.",
     images: [PROFILE_IMAGE],
   },
   robots: { index: true, follow: true },
@@ -54,8 +54,8 @@ const jsonLd = {
       name: "Dedi Kusniadi",
       url: SITE_URL,
       image: PROFILE_IMAGE,
-      jobTitle: "Senior Frontend Engineer",
-      description: "Senior Frontend Engineer — React, Next.js and NestJS. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles, onsite / hybrid / remote.",
+      jobTitle: "Fullstack Developer (Frontend-Focused)",
+      description: "Fullstack Developer (Frontend-Focused) — React.js / Node.js / TypeScript. Ex-Axiata Digital Labs. Available immediately for full-time or contract roles, onsite / hybrid / remote.",
       address: { "@type": "PostalAddress", addressCountry: "ID" },
       worksFor: { "@type": "Organization", name: "Open to Work — Fullstack / Web Engineer" },
       sameAs: [

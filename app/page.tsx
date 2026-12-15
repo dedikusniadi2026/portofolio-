@@ -574,7 +574,7 @@ export default function HomePage() {
 
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">Dedi Kusniadi</h1>
             <h2 className="mt-4 max-w-xl text-2xl font-bold leading-tight text-primary/90 sm:text-[28px]">
-              Senior Frontend Engineer • Ex-Axiata Digital Labs • React / Next.js / TypeScript / NestJS
+              Fullstack Developer (Frontend-Focused) • Ex-Axiata Digital Labs • React.js / Node.js / TypeScript
             </h2>
             <p className="mt-3 max-w-xl text-[13px] font-bold tracking-wide text-foreground">
               React.js • TypeScript • Node.js • RESTful API • Git • Bootstrap / CSS / Sass
@@ -609,7 +609,7 @@ export default function HomePage() {
           <div className="animate-fade-in-up relative z-10 lg:pl-6" style={{ animationDelay: "120ms" }}>
             <div className="portrait-matte mx-auto max-w-95 lg:max-w-none">
               <div className="portrait-inner">
-                <Image src="/images/dedi-cutout-2026.png" alt="Dedi Kusniadi — Senior Frontend Engineer" width={760} height={1140}
+                <Image src="/images/dedi-cutout-2026.png" alt="Dedi Kusniadi — Fullstack Developer (Frontend-Focused)" width={760} height={1140}
                        priority
                        className="aspect-4/5 w-full object-cover object-top" />
                 <div className="absolute bottom-3.5 left-3.5 sm:right-auto">
@@ -657,7 +657,7 @@ export default function HomePage() {
             <p className="kicker mb-4">About Me</p>
             <h2 className="section-head">Building Better Digital Experiences</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              13 years building software, the last 6 focused on frontend for high-traffic products. I help enterprise teams fix slow maps, heavy dashboards, and confusing portals — without rewriting everything. From API to UI.
+              Fullstack Developer with 6+ years focused on frontend, with fullstack experience building end-to-end web apps — React.js on frontend, Node.js / NestJS + PostgreSQL on backend. Proven in SentinelPay (wallet + double-entry ledger) and Logistics Platform (frontend + backend). I help enterprise teams fix slow maps, heavy dashboards, and confusing portals — without rewriting everything. From API to UI.
               Most problems I solve are not about missing features. They are about performance, scale, and security that breaks under real-world load.
             </p>
             <Button asChild variant="outline" className="btn-pill mt-6 border-primary/40 bg-card px-5 text-primary hover:bg-secondary">
@@ -1191,7 +1191,7 @@ export default function HomePage() {
             <span className="logo-mark h-9 w-9 text-xs">DK</span>
             <span className="leading-tight">
               <span className="block text-sm font-bold">Dedi Kusniadi</span>
-              <span className="block text-xs text-muted-foreground">Senior Frontend Engineer • React / Next.js / TypeScript / NestJS</span>
+              <span className="block text-xs text-muted-foreground">Fullstack Developer (Frontend-Focused) • React.js / Node.js / TypeScript</span>
             </span>
           </a>
 
